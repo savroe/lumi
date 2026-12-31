@@ -134,6 +134,11 @@
   }
   .shot-frame img { width: 100%; display: block; }
 
+  .flow-frame { overflow-x: auto; }
+  @media (max-width: 720px) {
+    .flow-frame img { width: 860px; max-width: none; }
+  }
+
   .stat-row { display: flex; gap: 32px; flex-wrap: wrap; margin: 32px 0; }
   .stat .num { font-weight: 600; font-size: 30px; color: var(--accent); }
   .stat .label { font-size: 12px; color: var(--ink-soft); margin-top: 2px; max-width: 20ch; }
@@ -211,6 +216,22 @@
       <li><strong>Critical knowledge lived in people's heads.</strong> Some employees had the steps memorized, with no formal documentation to show for it. That meant steps were easily forgotten, and new hires had no reliable way to learn.</li>
     </ul>
     <p>That last finding shaped the design in a big way. The new workflow couldn't just be faster. It also had to make the process itself visible and teachable.</p>
+
+    <p>Here is the journey of the existing process, followed by the workflow that replaced it.</p>
+
+    <figure>
+      <div class="shot-frame flow-frame">
+        <img src="images/admissions-before.webp" alt="Before: a manual admissions journey in six steps (referral arrives, review packet, screen and accept, background checks, verify insurance, decide and respond), with the actions and pain points at each step. Four disconnected systems, up to 30 minutes per referral.">
+      </div>
+      <figcaption>Before: simplified recreated journey map.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="shot-frame flow-frame">
+        <img src="images/admissions-after.webp" alt="After: one AI-assisted workflow in four steps (upload packet, automatic checks, review flags, decide), showing what the user does and what the system does at each step. Under 5 minutes per referral.">
+      </div>
+      <figcaption>After: simplified recreated workflow.</figcaption>
+    </figure>
   </div>
 
   <div class="block">
@@ -221,7 +242,8 @@
 
   <figure>
     <div class="shot-frame">
-      <img src="images/AdmissionsFlow.png">
+      <img src="images/AdmissionsFlow.png" alt="Admissions workflow showing the step tracker and the AI-assisted background check">
+    </div>
     <figcaption>Simplified recreated mockup.</figcaption>
   </figure>
 
