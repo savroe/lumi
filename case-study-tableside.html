@@ -164,6 +164,16 @@
   .phone-row figure { margin: 0; }
   .phone-row .shot-frame { border-radius: 14px; }
   @media (max-width: 720px) { .phone-row { grid-template-columns: 1fr; max-width: 320px; margin-left: auto; margin-right: auto; } }
+  .proto-wrap { display: flex; flex-direction: column; align-items: center; margin: 28px 0 8px; }
+  .proto-frame {
+    width: 100%; max-width: 390px; aspect-ratio: 390 / 800; position: relative; overflow: hidden;
+    border-radius: 28px; border: 1px solid var(--line); background: #F6F3EA;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+  }
+  .proto-frame iframe { position: absolute; top: 0; left: 0; width: 390px; height: 800px; border: 0; transform-origin: 0 0; }
+  .proto-note { font-size: 12.5px; color: var(--ink-soft); text-align: center; margin: 14px 0 0; max-width: 42ch; }
+  .proto-note a { color: var(--ink-soft); }
+  .proto-note a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -258,8 +268,21 @@
     <h2>How the voice assistant fits in</h2>
     <p>A round microphone button stays on the order screen the whole time, so the server can turn the assistant on or off with one tap. When it's on, a small "Heard" strip appears in the order when the assistant picks up something the server hasn't entered yet, for example "No onion, add spicy mayo, side of fries." The server can add it with one tap, or dismiss it and keep tapping the modifications themselves.</p>
     <p>I kept the strip small on purpose. It shouldn't pull attention away from the guest, and ignoring it should cost nothing.</p>
-    <a class="btn-link" href="https://claude.ai/artifact/P4HAX7rqzXRXJYK6qnUDhH" target="_blank" rel="noopener">Try the clickable prototype</a>
-    <p>Tap the glowing "New table" button to start. The demo walks you through ordering a burger with the assistant turned on.</p>
+    <div class="proto-wrap">
+      <div class="proto-frame" id="protoFrame">
+        <iframe src="prototype/tableside.html" title="Interactive Tableside prototype: a handheld ordering screen" loading="lazy"></iframe>
+      </div>
+      <p class="proto-note">Try it: tap the glowing “New table” button. The demo walks you through ordering a burger with the voice assistant turned on. <a href="prototype/tableside.html" target="_blank" rel="noopener">Open it full screen</a></p>
+    </div>
+    <script>
+      (function () {
+        var f = document.getElementById('protoFrame');
+        if (!f) return;
+        var i = f.querySelector('iframe');
+        function fit() { i.style.transform = 'scale(' + (f.clientWidth / 390) + ')'; }
+        fit(); window.addEventListener('resize', fit);
+      })();
+    </script>
   </div>
 
   <div class="block">
